@@ -59,13 +59,16 @@ function ReviewCard({ review }: { review: Review }) {
               <h4 className="font-semibold text-olive text-sm mt-2">{review.title}</h4>
             )}
           </div>
-          <span className="text-xs text-olive/40">
-            {new Date(review.created_at).toLocaleDateString("en-MY", {
-              day: "numeric",
-              month: "short",
-              year: "numeric",
-            })}
-          </span>
+          {/* A review with no date saved used to read "1 Jan 1970". */}
+          {review.created_at && new Date(review.created_at).getFullYear() >= 2020 && (
+            <span className="text-xs text-olive/40">
+              {new Date(review.created_at).toLocaleDateString("en-MY", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })}
+            </span>
+          )}
         </div>
 
         <p className="text-olive/70 text-sm leading-relaxed mb-3">{review.body}</p>
