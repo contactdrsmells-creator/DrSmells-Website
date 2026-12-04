@@ -1,4 +1,5 @@
 import { Leaf, Heart, FlaskConical, Award, Users } from "lucide-react";
+import CertificationsSection from "@/components/CertificationsSection";
 
 export default function AboutPage() {
   return (
@@ -109,6 +110,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Certificates — edited in Admin → Site Settings */}
+      <CertificationsSection />
 
       {/* Team */}
       <section className="py-16 bg-white">

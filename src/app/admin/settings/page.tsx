@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase/client";
 import { Save } from "lucide-react";
 import { upsertSetting } from "@/lib/admin-content";
 import { defaultPolicies, withDefaults, type Policies } from "@/lib/policies";
+import CertificationsEditor from "@/components/admin/CertificationsEditor";
 
 interface Settings {
   brand: { name: string; tagline: string; mission: string; company: string };
@@ -105,6 +106,9 @@ export default function AdminSettings() {
       </div>
 
       <div className="space-y-6">
+        {/* Certificates on the About page — saves on its own button */}
+        <CertificationsEditor />
+
         {/* Shipping & Returns page */}
         <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
           <h2 className="text-lg font-semibold text-gray-800 mb-1">Shipping &amp; Returns Page</h2>

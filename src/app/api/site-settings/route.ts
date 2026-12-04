@@ -1,7 +1,14 @@
 import { createClient } from "@supabase/supabase-js";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+// Read with the server key and filtered by PUBLIC_KEYS below, so a new public
+// setting needs no database policy change — and a secret row still never leaves.
+const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+
+// This endpoint is public and unauthenticated, so it returns an explicit
+// allow-list rather than every row. Settings holding credentials (e.g. the
+// WhatsApp automation webhook key) must never be served here.
+const PUBLIC_KEYS = ["brand", "contact", "social", "site_images", "shipping", "promo", "policies", "certifications"];
 
 export async function GET() {
   try {
@@ -12,12 +19,7 @@ export async function GET() {
     }
 
     const supabase = createClient(supabaseUrl, supabaseKey);
-    const { data } = await supabase.from("site_settings").select("*");
-
-    // This endpoint is public and unauthenticated, so it returns an explicit
-    // allow-list rather than every row. Settings holding credentials (e.g. the
-    // WhatsApp automation webhook key) must never be served here.
-    const PUBLIC_KEYS = ["brand", "contact", "social", "site_images", "shipping", "promo", "policies"];
+    const { data } = await supabase.from("site_settings").select("key, value").in("key", PUBLIC_KEYS);
 
     const settings: Record<string, Record<string, string>> = {};
     data?.forEach((row: { key: string; value: Record<string, string> }) => {
